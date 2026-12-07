@@ -1,0 +1,16 @@
+{
+	"name": "Adventforge-ADF",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "polandcentral",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "cd200b71-bbe0-472e-91db-dd67332a2c9e",
+		"tenantId": "83845b42-5ddc-4ab4-b375-15443e0b91f6"
+	}
+}
