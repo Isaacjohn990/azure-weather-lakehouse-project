@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "weather-ADF-isaac"
+		},
+		"AzureDataLakeStorage_weather_properties_typeProperties_url": {
+			"value": "https://azureweatherstorage.dfs.core.windows.net/"
+		},
+		"ls_rest_openweather_properties_typeProperties_url": {
+			"value": "https://api.openweathermap.org/data/2.5/"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
