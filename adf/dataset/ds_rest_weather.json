@@ -1,0 +1,30 @@
+{
+	"name": "ds_rest_weather",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_rest_openweather",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_lat": {
+				"type": "string"
+			},
+			"p_lon": {
+				"type": "string"
+			},
+			"p_appid": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": {
+				"value": "@concat('weather?lat=', dataset().p_lat, '&lon=', dataset().p_lon, '&appid=', dataset().p_appid, '&units=metric')\n\n",
+				"type": "Expression"
+			}
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

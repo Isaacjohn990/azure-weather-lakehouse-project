@@ -1,0 +1,163 @@
+{
+	"name": "pipeline_weather_ingestion",
+	"properties": {
+		"activities": [
+			{
+				"name": "Get_Api_Key",
+				"type": "WebActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": {
+						"value": "https://kv-weather-de-isaac.vault.azure.net/secrets/OpenWeatherApiKey/d23d955aa68f4959970869c481f2a46c?api-version=7.4",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": {
+							"value": "https://vault.azure.net",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "Lookup_cities",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "Get_Api_Key",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"dataset": {
+						"referenceName": "ds_cities_csv",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach_city",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lookup_cities",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lookup_cities').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Copy data1",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "RestSource",
+									"httpRequestTimeout": "00:01:40",
+									"requestInterval": "00.00:00:00.010",
+									"requestMethod": "GET"
+								},
+								"sink": {
+									"type": "JsonSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "JsonWriteSettings"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "ds_rest_weather",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_lat": {
+											"value": "@item().latitude",
+											"type": "Expression"
+										},
+										"p_lon": {
+											"value": "@item().longitude",
+											"type": "Expression"
+										},
+										"p_appid": {
+											"value": "@activity('Get_Api_Key').output.value",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "ds_bronze_weather_json",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_dir": {
+											"value": "@concat('weather/', formatDateTime(utcnow(), 'yyyy/MM/dd'))",
+											"type": "Expression"
+										},
+										"p_file": {
+											"value": "@concat(item().city_name, '_', formatDateTime(utcnow(), 'HHmmss'), '.json')\n",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-12-08T00:26:33Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

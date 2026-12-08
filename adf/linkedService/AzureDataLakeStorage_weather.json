@@ -1,0 +1,11 @@
+{
+	"name": "AzureDataLakeStorage_weather",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://azureweatherstorage.dfs.core.windows.net/"
+		}
+	}
+}

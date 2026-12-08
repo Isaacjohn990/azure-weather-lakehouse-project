@@ -1,0 +1,16 @@
+{
+	"name": "weather-ADF-isaac",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "spaincentral",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "88cfd4f4-49aa-46f1-a979-052557313a08",
+		"tenantId": "83845b42-5ddc-4ab4-b375-15443e0b91f6"
+	}
+}
