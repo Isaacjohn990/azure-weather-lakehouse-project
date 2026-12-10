@@ -50,7 +50,7 @@ An end-to-end, production-style Data Engineering pipeline on Microsoft Azure tha
 
 🚀 Key Engineering Highlights
 
-'''text
+```text
 1. Zero-Secret Security: ADF authenticates to Azure Key Vault via Managed Identity to retrieve the OpenWeather API key dynamically at runtime, while Databricks accesses ADLS Gen2 through a Unity Catalog Access Connector.
 2. Metadata-Driven Scalability: Adding new global cities requires only a new row in cities.csv—zero pipeline code changes needed.
 3. Idempotent Delta Lake Pipelines: Implemented Window-based deduplication and Delta MERGE upserts across Silver and Gold layers to prevent duplicate records across scheduled runs.
